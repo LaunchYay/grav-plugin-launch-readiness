@@ -1,0 +1,10 @@
+enabled: true
+words:
+  - lorem ipsum
+  - your company here
+  - your tagline here
+  - john doe
+  - acme inc
+  - "todo:"
+  - fixme
+ignore: []

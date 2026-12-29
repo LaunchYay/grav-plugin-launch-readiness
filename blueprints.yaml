@@ -1,0 +1,46 @@
+name: Launch Readiness
+slug: launch-readiness
+type: plugin
+version: 1.0.0
+description: "Checks your site before you launch it: starter content and settings that are still Grav's own, words left from a template, pages without a title or description, links to pages that aren't there, drafts, noindex, and files of Grav that your server gives away."
+icon: rocket
+author:
+  name: LaunchYay
+  url: https://launchyay.com
+homepage: https://launchyay.com
+keywords: launch, check, checklist, readiness, broken links, metadata, noindex, cli
+bugs: https://github.com/LaunchYay/grav-plugin-launch-readiness/issues
+docs: https://github.com/LaunchYay/grav-plugin-launch-readiness/blob/main/README.md
+license: MIT
+
+compatibility:
+  grav: ['1.7', '2.0']
+
+dependencies:
+  - { name: grav, version: '>=1.7.0' }
+
+form:
+  validation: strict
+  fields:
+    enabled:
+      type: toggle
+      label: Plugin status
+      highlight: 1
+      default: 1
+      options:
+        1: Enabled
+        0: Disabled
+      validate:
+        type: bool
+    words:
+      type: array
+      label: Words that mean "not finished"
+      help: A page that still has one of these is named in the check. Capitals make no difference.
+      value_only: true
+      placeholder_value: lorem ipsum
+    ignore:
+      type: array
+      label: Routes to leave out
+      help: For example /typography or /drafts. The pages below such a route are left out too.
+      value_only: true
+      placeholder_value: /drafts
