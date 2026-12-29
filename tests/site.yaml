@@ -1,0 +1,8 @@
+title: Harbour Notes
+author:
+  name: Harbour Notes
+  email: hello@harbour.example
+metadata:
+  description: Notes on small boats
+redirects:
+  '/old': '/about'
