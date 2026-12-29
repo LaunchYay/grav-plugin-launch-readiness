@@ -1,0 +1,35 @@
+name: check
+on: [push, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  grav:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { grav: '1.7.53.12', php: '7.4' }
+          - { grav: '1.7.53.12', php: '8.3' }
+          - { grav: '2.2.48', php: '8.3' }
+          - { grav: '2.2.48', php: '8.4' }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          extensions: gd, zip, mbstring, intl
+      - run: |
+          curl -sSfL -o grav.zip https://github.com/getgrav/grav/releases/download/${{ matrix.grav }}/grav-admin-v${{ matrix.grav }}.zip
+          unzip -q grav.zip -d fresh
+          mkdir -p fresh/grav-admin/user/plugins/launch-readiness
+          cp -r blueprints.yaml launch-readiness.php launch-readiness.yaml cli classes fresh/grav-admin/user/plugins/launch-readiness/
+      - name: a fresh Grav, everything still from the box
+        run: |
+          cd fresh/grav-admin
+          ! php bin/plugin launch-readiness check > ../first.txt
+          cat ../first.txt
+          grep -q "still 'Grav'" ../first.txt
+          grep -q 'starter content' ../first.txt
+      - name: the fixture site
+        run: bash tests/run.sh fresh/grav-admin
