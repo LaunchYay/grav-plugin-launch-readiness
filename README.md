@@ -62,7 +62,7 @@ Download the [latest release](https://github.com/LaunchYay/grav-plugin-launch-re
 git clone https://github.com/LaunchYay/grav-plugin-launch-readiness user/plugins/launch-readiness
 ```
 
-It needs Grav 1.7 or 2 and nothing else. Nothing of it runs while visitors read your site.
+It needs Grav 1.7.24 or newer, or Grav 2, and nothing else. Nothing of it runs while visitors read your site.
 
 ## Settings
 
