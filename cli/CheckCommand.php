@@ -26,8 +26,11 @@ class CheckCommand extends ConsoleCommand
     {
         require_once dirname(__DIR__) . '/classes/Readiness.php';
 
-        $this->initializePages();
         $grav = Grav::instance();
+        // Older versions of Admin end every request when no account is made yet, and with it this command
+        $this->initializeGrav();
+        $grav['config']->set('plugins.admin.route', '');
+        $this->initializePages();
         $options = (array)$grav['config']->get('plugins.launch-readiness');
 
         $url = $this->input->getArgument('url');
